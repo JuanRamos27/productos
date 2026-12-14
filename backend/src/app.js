@@ -10,6 +10,7 @@ const app = express();
 
 const allowedOrigins = [
     'http://localhost:5173',
+    'https://productosfrontend-65qb.onrender.com',
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
@@ -17,10 +18,12 @@ app.use(
     cors({
         origin: (origin, callback) => {
             if (!origin || allowedOrigins.includes(origin)) {
-                callback(null, true);
-            } else {
-                callback(new Error('Origen no permitido por CORS'));
+                return callback(null, true);
             }
+
+            // No lanzamos error.
+            // Simplemente no enviamos encabezados CORS.
+            return callback(null, false);
         },
         credentials: true
     })
